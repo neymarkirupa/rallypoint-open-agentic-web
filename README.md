@@ -27,6 +27,21 @@ irreversible. The guide only performs this write after an explicit add request, 
 the new step can be removed in the page UI. Do not treat this prototype as an
 eligibility, care, or benefits service.
 
+## Project idea and future directions
+
+The project explores how a browser agent can help people navigate public resources
+without exposing their locally saved plan to the model. The current implementation
+is limited to reading the public catalog and adding a visitor-requested custom step.
+
+Ideas for future versions (not implemented here):
+
+- Let the visitor approve a handoff to a second, explicitly named public agent
+  network, with destination consent and no private-plan forwarding.
+- Offer a resource comparison view grounded in the public catalog, showing source
+  links and clearly marking information the site does not provide.
+- Let visitors export only a checklist they explicitly select, without sending it
+  to the model or another site.
+
 ## Run locally
 
 Use Node.js 22 or newer; there are no npm dependencies to install.
