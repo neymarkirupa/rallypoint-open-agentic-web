@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A practical, private-first planner for veterans mapping their next steps after service.">
+    <title>RallyPoint — Your next mission, mapped</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="RallyPoint home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rallypoint<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#plan">My plan</a>
+        <a href="#resources">Resource library</a>
+      </nav>
+      <button class="button button-outline header-button" id="print-plan" type="button">Print my plan</button>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A calmer way to navigate what comes next</p>
+          <h1>Your next mission,<br><span>mapped.</span></h1>
+          <p class="hero-description">Turn a big transition into a few clear next steps. Find trusted starting points, make a plan that fits you, and keep it in your hands.</p>
+          <a class="button button-primary" href="#plan">Build my next-step plan <span aria-hidden="true">↗</span></a>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Your plan stays on this device. No account needed.</p>
+        </div>
+        <aside class="hero-card" aria-label="Your progress">
+          <div class="card-topline">
+            <span class="mini-label">YOUR MOMENTUM</span>
+            <span class="status-pill"><span></span> IN PROGRESS</span>
+          </div>
+          <div class="progress-number"><span id="completed-count">0</span><span class="progress-divider">/</span><span id="total-count">—</span></div>
+          <p class="progress-caption" id="progress-caption">no plan yet</p>
+          <div class="progress-track" role="progressbar" aria-label="Plan steps completed" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Choose a focus to begin your plan" id="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+          <p class="card-encouragement" id="progress-message">Small steps count. Start wherever you are.</p>
+          <div class="card-footer"><span class="sun-icon" aria-hidden="true">✳</span> Your pace. Your path.</div>
+        </aside>
+        <div class="hero-decoration" aria-hidden="true">✳</div>
+      </section>
+
+      <section class="section-shell" id="plan">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / START WITH WHAT MATTERS</p>
+            <h2>What would you like to<br><span>focus on next?</span></h2>
+          </div>
+          <p class="section-intro">Pick a direction to get a simple starter checklist and relevant official resources. You can change it anytime.</p>
+        </div>
+
+        <div class="goal-grid" role="group" aria-label="Choose a focus area">
+          <button class="goal-card" type="button" data-goal="career" aria-pressed="false">
+            <span class="goal-icon icon-career" aria-hidden="true">↗</span>
+            <span class="goal-title">Find meaningful work</span>
+            <span class="goal-copy">Translate your experience into a civilian career.</span>
+            <span class="goal-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="goal-card" type="button" data-goal="education" aria-pressed="false">
+            <span class="goal-icon icon-education" aria-hidden="true">▤</span>
+            <span class="goal-title">Keep learning</span>
+            <span class="goal-copy">Explore education and training options.</span>
+            <span class="goal-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="goal-card" type="button" data-goal="business" aria-pressed="false">
+            <span class="goal-icon icon-business" aria-hidden="true">⌁</span>
+            <span class="goal-title">Build a business</span>
+            <span class="goal-copy">Find guidance for your entrepreneurial next step.</span>
+            <span class="goal-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="goal-card" type="button" data-goal="wellbeing" aria-pressed="false">
+            <span class="goal-icon icon-wellbeing" aria-hidden="true">♡</span>
+            <span class="goal-title">Find support</span>
+            <span class="goal-copy">Connect with care and community resources.</span>
+            <span class="goal-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="plan-panel">
+          <div class="plan-panel-heading">
+            <div>
+              <p class="eyebrow">YOUR PERSONAL CHECKLIST</p>
+              <h3 id="plan-title">Choose a focus to get started</h3>
+            </div>
+            <span class="plan-count" id="plan-count">0 STEPS</span>
+          </div>
+          <p class="empty-plan" id="empty-plan">Choose one of the focus areas above. We’ll suggest a few low-pressure actions to help you get moving.</p>
+          <ul class="checklist" id="checklist" aria-label="Your next steps"></ul>
+          <form class="add-step-form" id="add-step-form" hidden>
+            <label class="sr-only" for="new-step">Add a step to your plan</label>
+            <input id="new-step" name="step" maxlength="100" placeholder="Add a step that works for you…" autocomplete="off">
+            <button class="button button-dark" type="submit">Add step <span aria-hidden="true">+</span></button>
+          </form>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="resource-section" id="resources">
+        <div class="section-shell">
+          <div class="section-heading resource-heading">
+            <div>
+              <p class="eyebrow">02 / TRUSTED PLACES TO BEGIN</p>
+              <h2>Good information.<br><span>One step at a time.</span></h2>
+            </div>
+            <p class="section-intro">A hand-picked set of official starting points. Always confirm current details and eligibility with the organization directly.</p>
+          </div>
+          <div class="resource-toolbar">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search resources</span>
+              <input id="resource-search" type="search" placeholder="Search resources…" autocomplete="off">
+            </label>
+            <div class="filter-list" role="group" aria-label="Filter resources">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All resources</button>
+              <button class="filter-button" type="button" data-filter="career" aria-pressed="false">Career</button>
+              <button class="filter-button" type="button" data-filter="education" aria-pressed="false">Education</button>
+              <button class="filter-button" type="button" data-filter="business" aria-pressed="false">Business</button>
+              <button class="filter-button" type="button" data-filter="wellbeing" aria-pressed="false">Wellbeing</button>
+            </div>
+          </div>
+          <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
+          <p class="no-results" id="no-results" hidden>No resources match that search. Try another word or filter.</p>
+          <p class="resource-footnote"><span aria-hidden="true">ⓘ</span> RallyPoint is an independent planning prototype, not an official VA service. It does not determine benefits, eligibility, or care needs.</p>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="section-shell closing-inner">
+          <span class="closing-star" aria-hidden="true">✳</span>
+          <div>
+            <p class="eyebrow">A GOOD NEXT STEP IS ENOUGH</p>
+            <h2>You don’t have to map<br>the whole journey today.</h2>
+          </div>
+          <a class="button button-light" href="#plan">Back to my plan <span aria-hidden="true">↑</span></a>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant section-shell" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the RallyPoint guide</h2>
+        <p>Explore the public goal and official-resource catalog, or add a step to the plan you have selected.</p>
+        <p class="assistant-note">Your messages and the public page facts the guide reads go to the LLM provider you choose in AI model settings. RallyPoint does not send your saved plan to the model. The guide cannot determine eligibility or care needs.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the planner directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">R</span><span>rallypoint<span class="brand-period">.</span></span></a>
+      <p>Built with respect for every path after service. <span>© 2026 RallyPoint</span></p>
+      <a href="https://www.va.gov/" target="_blank" rel="noopener noreferrer">Visit VA.gov <span aria-hidden="true">↗</span></a>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "rallypoint-open-agentic-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:network": "node tools/agentify-website/scripts/build_network.mjs rallypoint_guide.hocon --manifest agent-manifest.json",
+    "check:network": "node tools/agentify-website/scripts/build_network.mjs rallypoint_guide.hocon --manifest agent-manifest.json --check",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "npm run build:network && node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

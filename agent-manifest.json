@@ -1,0 +1,76 @@
+{
+  "brand": "RallyPoint Guide",
+  "networks": [
+    {
+      "name": "rallypoint_guide",
+      "front_man": "rallypoint_guide",
+      "hocon": "./rallypoint_guide.network.json",
+      "description": "Explore RallyPoint's public goal templates and official resources, or add a step to your selected plan.",
+      "tags": [
+        "agentified-website",
+        "veteran-transition"
+      ],
+      "sample_queries": [
+        "What focus areas and official resources does RallyPoint list?",
+        "What career starter steps appear in the public guide?",
+        "Add “Review one official resource and write down a question for the organization” to my selected plan.",
+        "Does RallyPoint determine my VA eligibility or recommend care?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner networks are called; only the local public catalog and local page action are available."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rallypoint_guide",
+    "front_man": "rallypoint_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c3e32"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rallypoint_guide",
+        "front_man": "rallypoint_guide",
+        "aliases": [
+          "rallypoint_guide"
+        ],
+        "url": "rallypoint_guide"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_public_catalog",
+      "add_custom_step"
+    ]
+  }
+}

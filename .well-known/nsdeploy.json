@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rallypoint_guide",
+      "front_man": "rallypoint_guide",
+      "aliases": [
+        "rallypoint_guide"
+      ],
+      "url": "rallypoint_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

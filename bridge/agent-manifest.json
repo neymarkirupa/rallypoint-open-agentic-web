@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "rallypoint_guide"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
