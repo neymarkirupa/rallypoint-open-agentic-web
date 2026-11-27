@@ -57,8 +57,8 @@ Agentic Web skill. Its Apache-2.0 license is included at
 `npm run build` creates the static production bundle in `dist\`. The Netlify/Cloudflare
 Pages-compatible `_headers` file grants public CORS access to the manifest, resolved
 network, link map, MCP descriptor, discovery files, and applies the runtime sandbox
-worker policy. GitHub Pages ignores `_headers`; verify its public JSON responses include
-CORS before relying on cross-origin peer loading.
+worker policy. GitHub Pages ignores `_headers`, but the deployed manifest, network
+definition, and links map currently return `Access-Control-Allow-Origin: *`.
 
 The GitHub Actions workflow runs the official network build/check, Node tests, and
 production build, then deploys the site to
@@ -66,10 +66,12 @@ production build, then deploys the site to
 
 ## Published network and discovery
 
-The network is `rallypoint_guide`; when hosted at a site root its network URL is
-`https://<your-host>/rallypoint_guide`. The manifest is
-`https://<your-host>/agent-manifest.json`. The public resolved definition is
-`rallypoint_guide.network.json`; discovery files are generated under `.well-known\`.
+The network is `rallypoint_guide`; its public network URL is
+`https://neymarkirupa.github.io/rallypoint-open-agentic-web/rallypoint_guide`. The
+manifest is `https://neymarkirupa.github.io/rallypoint-open-agentic-web/agent-manifest.json`.
+The resolved definition is available at
+`https://neymarkirupa.github.io/rallypoint-open-agentic-web/rallypoint_guide.network.json`;
+discovery files are generated under `.well-known\`.
 The static bundle has no public MCP facade. Other agent sites can load the declarative
 network, but get no RallyPoint page actions; their guide can only point visitors to
 this page.
